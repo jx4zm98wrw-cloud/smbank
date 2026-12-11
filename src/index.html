@@ -2,7 +2,7 @@
 <html lang="vi">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1,viewport-fit=cover">
 <title>Ngân hàng đề Toán 3</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -255,12 +255,13 @@ nav.tabs .ls{display:none}
  .top .tw{padding-top:10px;padding-bottom:10px;gap:8px 10px}
  .brand{gap:8px}.brand svg{width:38px;height:38px}.brand h1{font-size:21px}.brand p{font-size:12.5px}
  .kid{width:100%;gap:6px}.kid label{display:none}.kid .sel{flex:1;min-height:40px}#addProf{min-height:40px;padding:6px 12px}#addProf .lf{display:none}
- nav.tabs{background:var(--bg);border-top:1px solid var(--line)}
- nav.tabs .wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;padding:4px}
+ nav.tabs{position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--bg);border-top:1px solid var(--line);box-shadow:0 -4px 16px rgba(20,30,60,.08)}
+ nav.tabs .wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;padding:4px 4px max(6px,env(safe-area-inset-bottom))}
+ .toast{bottom:calc(88px + env(safe-area-inset-bottom))}
  nav.tabs a{display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 2px;border:0;font-size:12.5px;border-radius:12px}
  nav.tabs a.on{color:var(--coral);border:0;background:color-mix(in srgb,var(--coral) 9%,transparent)}
  nav.tabs svg{display:block}nav.tabs .lf{display:none}nav.tabs .ls{display:block}
- main{padding:16px 0 28px}
+ main{padding:16px 0 calc(96px + env(safe-area-inset-bottom))}
  h2{font-size:23px}h3{font-size:18px;margin:18px 0 8px}.lead{font-size:14px;margin-bottom:12px}
  .card{padding:14px;border-radius:16px}.cols,.hero{gap:12px}
  .ways{gap:8px}.way{grid-template-columns:44px minmax(0,1fr);padding:10px 12px;border-radius:14px}.way svg{width:44px;height:38px}.way b{font-size:16px}.way span{font-size:13px}
