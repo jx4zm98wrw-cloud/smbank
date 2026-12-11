@@ -4,8 +4,8 @@ const TITLES=['Mầm non toán học','Bạn nhỏ chăm chỉ','Nhà thám hi�
 const need=L=>60*L*(L-1);              // XP cần để đạt cấp L
 function level(xp){let L=1;while(need(L+1)<=xp)L++;return {L,title:TITLES[Math.min(L,TITLES.length)-1],from:need(L),to:need(L+1),pct:(xp-need(L))/(need(L+1)-need(L))}}
 // 12 con giáp; con giáp của bé được tặng, các bạn còn lại đổi bằng xu. Bạn Cú là thầy giáo, không nằm trong danh sách.
-const BUDDIES=[{k:'ty',chi:'Tý',n:'Chuột Tí Tách',p:40},{k:'suu',chi:'Sửu',n:'Trâu Cần Mẫn',p:60},{k:'dan',chi:'Dần',n:'Hổ Dũng Cảm',p:80},{k:'mao',chi:'Mão',n:'Mèo Tam Thể',p:100},{k:'thin',chi:'Thìn',n:'Rồng Ngọc',p:300},{k:'ti',chi:'Tỵ',n:'Rắn Thông Thái',p:120},
- {k:'ngo',chi:'Ngọ',n:'Ngựa Bền Bỉ',p:140},{k:'mui',chi:'Mùi',n:'Dê Bông',p:160},{k:'than',chi:'Thân',n:'Khỉ Lém Lỉnh',p:180},{k:'dau',chi:'Dậu',n:'Gà Gáy Sớm',p:200},{k:'tuat',chi:'Tuất',n:'Chó Trung Thành',p:220},{k:'hoi',chi:'Hợi',n:'Heo Ú Nu',p:250}];
+const BUDDIES=[{k:'ty',chi:'Tý',n:'Chuột Einstein',p:40},{k:'suu',chi:'Sửu',n:'Trâu Edison',p:60},{k:'dan',chi:'Dần',n:'Hổ Curie',p:80},{k:'mao',chi:'Mão',n:'Mèo Katherine',p:100},{k:'thin',chi:'Thìn',n:'Rồng Gauss',p:300},{k:'ti',chi:'Tỵ',n:'Rắn Khổng Tử',p:120},
+ {k:'ngo',chi:'Ngọ',n:'Ngựa Newton',p:140},{k:'mui',chi:'Mùi',n:'Dê Euclid',p:160},{k:'than',chi:'Thân',n:'Khỉ Archimedes',p:180},{k:'dau',chi:'Dậu',n:'Gà Pasteur',p:200},{k:'tuat',chi:'Tuất',n:'Chó Keller',p:220},{k:'hoi',chi:'Hợi',n:'Heo Hawking',p:250}];
 // con giáp theo năm sinh dương lịch (gợi ý; bé sinh trước Tết có thể thuộc năm trước)
 const chiOf=y=>BUDDIES[(((+y-4)%12)+12)%12].k;
 // chuyển hồ sơ từ bộ 6 linh vật cũ: Mèo Mun -> Mèo Tam Thể, Rồng Con -> Rồng Ngọc, Rùa/Cáo/Gấu hoàn xu

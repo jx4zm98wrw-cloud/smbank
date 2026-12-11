@@ -196,7 +196,7 @@ table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;p
 .kpanel h2{font-size:30px}
 .kp{font:500 16px "Be Vietnam Pro",sans-serif;color:#4a5680;margin:4px 0 12px}
 .shop{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
-.pzd{display:grid;place-items:center}.pzd svg{width:120px;height:auto}.pgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}.pgrid .sel{width:100%;margin-top:4px}.pet .chi{font:600 13px "Be Vietnam Pro",sans-serif;color:#6a7398}button.pet{font:inherit;color:inherit;cursor:pointer}.pet{display:flex;flex-direction:column;align-items:center;gap:6px;background:#f4f7ff;border-radius:22px;padding:12px;border:3px solid transparent}.pet.on{border-color:#2c4bd8;background:#eaf0ff}.pet svg{width:104px;height:104px}.pet b{font-size:19px}
+.quote{font:italic 500 17px/1.45 "Be Vietnam Pro",sans-serif;color:#3b3560;margin:6px 0 4px}.quote small{font-style:normal;font-size:13.5px;color:#6a7398}.pzd{display:grid;place-items:center}.pzd svg{width:120px;height:auto}.pgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}.pgrid .sel{width:100%;margin-top:4px}.pet .chi{font:600 13px "Be Vietnam Pro",sans-serif;color:#6a7398}button.pet{font:inherit;color:inherit;cursor:pointer}.pet{display:flex;flex-direction:column;align-items:center;gap:6px;background:#f4f7ff;border-radius:22px;padding:12px;border:3px solid transparent}.pet.on{border-color:#2c4bd8;background:#eaf0ff}.pet svg{width:104px;height:104px}.pet b{font-size:19px}
 .tag{font:700 15px "Baloo 2",sans-serif;color:#2c4bd8;min-height:40px;display:grid;place-items:center}
 .medals{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:12px}
 .medal{display:flex;flex-direction:column;align-items:center;text-align:center;gap:4px;background:#f4f7ff;border-radius:22px;padding:12px}.medal svg{width:64px;height:72px}.medal b{font-size:17px}.medal span{font:500 13px "Be Vietnam Pro",sans-serif;color:#4a5680}.medal.off{opacity:.55}
@@ -466,6 +466,7 @@ const buddyK=()=>prof()?.buddy||'cu';
 const bud=(cls='',mood='')=>creature(buddyK(),cls,mood);
 const buddyName=()=>(GM.BUDDIES.find(b=>b.k===buddyK())||{n:'Bạn Cú'}).n;
 const buddySay=()=>(ZD.LIST.find(z=>z.k===buddyK())||{}).say;
+const quoteHtml=k=>{const z=ZD.LIST.find(x=>x.k===k);return z?`<p class="quote">“${esc(z.say)}”<br><small>— ${esc(z.who)}, ${esc(z.role)}</small></p>`:''};
 const say=()=>['Đã ghi lại!','Tiếp tục nào!',buddyName()+' thấy rồi!','Hay lắm, câu sau nhé!','Cứ bình tĩnh nhé!'][Math.random()*5|0];
 function norm(p){p=GM.migrate(p);p.owned=p.owned||[];p.buddy=p.buddy||null;p.xp=p.xp||0;p.coins=p.coins||0;p.badges=p.badges||[];p.upto=p.upto||6;return p}
 async function saveProf(p){const i=S.profiles.findIndex(x=>x.id===p.id);if(i>=0)S.profiles[i]=p;return guard(Store.saveProfile(p),'Không lưu được tiến độ của bé')}
@@ -499,10 +500,10 @@ function kidPick(){const p=prof(),v=$('#kview'),sug=p.year?GM.chiOf(p.year):null
  ${p.refund?`<p class="kp">Rùa Xanh, Cáo Cam và Gấu Trúc đã về rừng. Con được trả lại <b>${p.refund} xu</b> để kết bạn mới.</p>`:''}
  <div class="shop">${GM.BUDDIES.map(b=>`<button class="pet pick ${b.k===sug?'on':''}" data-start="${b.k}">${creature(b.k,'bob')}<b>${esc(b.n)}</b><span class="tag">${b.chi}${b.k===sug?' · tuổi của con':''}</span></button>`).join('')}</div></div>`;
  bindExit();v.querySelectorAll('[data-start]').forEach(b=>b.onclick=async()=>{const q=GM.start(prof(),b.dataset.start);delete q.refund;await saveProf(q);confetti();
-  await kpop(`${creature(q.buddy,'hero-owl cheer','happy')}<h2>Chào ${esc(buddyName())}!</h2><p>“${esc(buddySay())}”</p>`,'Đi thôi!');kidHome()})}
+  await kpop(`${creature(q.buddy,'hero-owl cheer','happy')}<h2>Chào ${esc(buddyName())}!</h2>${quoteHtml(q.buddy)}`,'Đi thôi!');kidHome()})}
 function kidHome(){let p=prof();if(!p.buddy)return kidPick();const v=$('#kview'),today=GM.dayKey(Date.now()),dDone=p.daily?.d===today,pend=S.cur&&!S.cur.done;
  if(p.refund){const r=p.refund;p=JSON.parse(JSON.stringify(p));delete p.refund;saveProf(p);setTimeout(()=>kpop(`${owl('hero-owl','happy')}<h2>Bạn mới, xu mới!</h2><p>Rùa Xanh, Cáo Cam và Gấu Trúc đã về rừng. Con được trả lại <b>${r} xu</b> để kết bạn với các bạn Con Giáp.</p>`),400)}
- const greet=pend?'Có bài đang chờ con kìa!':!dDone?(Math.random()<.5&&buddySay()||'Hôm nay mình làm thử thách nhé!'):'Chọn một vùng đất để phiêu lưu nào!';
+ const greet=pend?'Có bài đang chờ con kìa!':!dDone?(Math.random()<.5&&buddySay()?`“${buddySay()}”`:'Hôm nay mình làm thử thách nhé!'):'Chọn một vùng đất để phiêu lưu nào!';
  v.innerHTML=kidBar()+`<div class="khome"><div class="kside">
  <div class="kcard hi"><div class="buddy">${bud('bob')}<div class="bubble">${esc(greet)}</div></div></div>
  ${pend?`<button class="kcard task" id="kResume"><div><b>${S.cur.cfg?.kind==='assign'?'Bài bố mẹ giao':'Bài đang làm dở'}</b><span>${esc(S.cur.title)} · ${S.cur.items.filter(x=>answered(S.cur,x)).length}/${S.cur.items.length} câu</span></div><span class="kbtn go small" style="margin-left:auto">Làm ngay</span></button>`:''}
@@ -517,11 +518,11 @@ function kidHome(){let p=prof();if(!p.buddy)return kidPick();const v=$('#kview')
  v.querySelectorAll('[data-cd]').forEach(b=>b.onclick=()=>{const cd=+b.dataset.cd;startPlay({mode:'random',kind:'map',upto:p.upto,cds:[cd],n:10},GM.REG[cd])})}
 function kidShop(){const p=prof(),v=$('#kview');
  v.innerHTML=kidBar()+`<div class="kpanel"><div class="row" style="justify-content:space-between"><h2>Linh vật</h2><button class="kbtn small" id="kBack">◀ Về nhà</button></div><p class="kp">Kết bạn với cả 12 Con Giáp bằng xu. Bạn đang chọn sẽ cùng con làm bài.</p>
- <div class="shop">${GM.BUDDIES.map(b=>{const own=p.owned.includes(b.k),cur=p.buddy===b.k;return `<div class="pet ${cur?'on':''}">${creature(b.k,'bob')}<b>${b.n}</b><span class="chi">${b.chi}</span>${own?(cur?'<span class="tag">Đang đi cùng</span>':`<button class="kbtn small next" data-pick="${b.k}">Chọn</button>`):`<button class="kbtn small go" data-buy="${b.k}" ${p.coins<b.p?'disabled':''}>${COIN} ${b.p} xu</button>`}</div>`}).join('')}</div></div>`;
+ <div class="shop">${GM.BUDDIES.map(b=>{const own=p.owned.includes(b.k),cur=p.buddy===b.k;return `<div class="pet ${cur?'on':''}">${creature(b.k,'bob')}<b>${b.n}</b><span class="chi">${b.chi} · ${esc((ZD.LIST.find(z=>z.k===b.k)||{}).who||'')}</span>${own?(cur?'<span class="tag">Đang đi cùng</span>':`<button class="kbtn small next" data-pick="${b.k}">Chọn</button>`):`<button class="kbtn small go" data-buy="${b.k}" ${p.coins<b.p?'disabled':''}>${COIN} ${b.p} xu</button>`}</div>`}).join('')}</div></div>`;
  bindExit();$('#kBack').onclick=()=>setKid('home');
  v.querySelectorAll('[data-pick]').forEach(b=>b.onclick=async()=>{const q=JSON.parse(JSON.stringify(p));q.buddy=b.dataset.pick;await saveProf(q);kidShop()});
  v.querySelectorAll('[data-buy]').forEach(b=>b.onclick=async()=>{const r=GM.buy(p,b.dataset.buy);if(r.err){toast(r.err);return}await saveProf(norm(r.prof));confetti();
-  const nb=GM.BUDDIES.find(x=>x.k===b.dataset.buy);await kpop(`${creature(nb.k,'hero-owl cheer','happy')}<h2>Chào ${esc(nb.n)}!</h2><p>“${esc((ZD.LIST.find(z=>z.k===nb.k)||{}).say||'')}”</p>`,'Đi thôi!');
+  const nb=GM.BUDDIES.find(x=>x.k===b.dataset.buy);await kpop(`${creature(nb.k,'hero-owl cheer','happy')}<h2>Chào ${esc(nb.n)}!</h2>${quoteHtml(nb.k)}`,'Đi thôi!');
   for(const k of r.badges){const bd=GM.BADGES.find(x=>x.k===k);await kpop(`${medal(bd,true)}<h2>Huy hiệu mới!</h2><p><b>${esc(bd.n)}</b>: ${esc(bd.d)}</p>`)}kidShop()})}
 function kidBadges(){const p=prof(),v=$('#kview');
  v.innerHTML=kidBar()+`<div class="kpanel"><div class="row" style="justify-content:space-between"><h2>Huy hiệu</h2><button class="kbtn small" id="kBack">◀ Về nhà</button></div><p class="kp">Con đã có ${p.badges.length}/${GM.BADGES.length} huy hiệu.</p>

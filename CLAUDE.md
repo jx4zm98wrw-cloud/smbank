@@ -25,7 +25,7 @@
 
 - XP mỗi câu đúng theo mức {1:4, 2:6, 3:10}; câu đã từng đúng hoặc chế độ làm lại được một nửa.
 - Thưởng: hoàn thành +20, điểm 10 +30, thử thách ngày +20 XP và +10 xu (một lần mỗi ngày). Xu = XP/10. Ngưỡng cấp need(L) = 60·L·(L−1).
-- Linh vật là 12 con giáp (`src/lib/zodiac.js` vẽ SVG, 4 biểu cảm: normal, happy, cheer, think; mỗi con có tên và câu cửa miệng). Con giáp của bé được tặng khi tạo hồ sơ (gợi ý theo năm sinh, `GM.chiOf`), 11 con còn lại đổi bằng xu (40–250, Rồng Ngọc 300). Bạn Cú là thầy giáo của ứng dụng, không bán.
+- Linh vật là 12 con giáp (`src/lib/zodiac.js` vẽ SVG, 4 biểu cảm: normal, happy, cheer, think; mỗi con mang tên một nhà thông thái, kèm một câu nói có nguồn của người đó, ví dụ Chuột Einstein, Hổ Curie, Rắn Khổng Tử; chỉ dùng câu nói có nguồn đáng tin, không dùng câu bị gán nhầm). Con giáp của bé được tặng khi tạo hồ sơ (gợi ý theo năm sinh, `GM.chiOf`), 11 con còn lại đổi bằng xu (40–250, Rồng Ngọc 300). Bạn Cú là thầy giáo của ứng dụng, không bán.
 - Hồ sơ cũ được `GM.migrate` chuyển một lần (`zv:1`): Mèo Mun → Mèo Tam Thể, Rồng Con → Rồng Ngọc, Rùa/Cáo/Gấu hoàn xu; bé chưa có con giáp nào thì chọn một con miễn phí khi vào Nhà của bé.
 - 10 huy hiệu, chuỗi ngày, sao vùng ở 5/7/9 điểm.
 - Không thưởng tốc độ. Giữ nguyên tắc này.

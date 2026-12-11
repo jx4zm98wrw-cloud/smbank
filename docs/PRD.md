@@ -136,14 +136,14 @@ Chất liệu đời sống Việt cho lời văn: chợ, tiền nghìn đồng,
 
 Linh vật là phần bé thích nhất ở bản hiện tại, nên giữ nguyên và đưa lên làm trung tâm của Làng Toán.
 
-Đã chốt (11/12/2026): linh vật là **12 con giáp** (`src/lib/zodiac.js`, xem `docs/design/Linh_vat_12_con_giap.png`), mỗi con có tên, câu cửa miệng và 4 biểu cảm (thường, vui, cổ vũ, suy nghĩ). Con giáp của bé được tặng (gợi ý theo năm sinh), các con khác đổi bằng xu. Bạn Cú là thầy giáo của ứng dụng.
+Đã chốt (11/12/2026): linh vật là **12 con giáp** (`src/lib/zodiac.js`, xem `docs/design/Con_giap_thong_thai.png`), mỗi con mang tên một nhà thông thái (Chuột Einstein, Trâu Edison, Hổ Curie, Mèo Katherine, Rồng Gauss, Rắn Khổng Tử, Ngựa Newton, Dê Euclid, Khỉ Archimedes, Gà Pasteur, Chó Keller, Heo Hawking) và lời giới thiệu là một câu nói của người đó, cùng 4 biểu cảm (thường, vui, cổ vũ, suy nghĩ). Con giáp của bé được tặng (gợi ý theo năm sinh), các con khác đổi bằng xu. Bạn Cú là thầy giáo của ứng dụng.
 
 Giữ nguyên từ bản hiện tại:
 - Cửa hàng linh vật, chọn bạn đồng hành, bảng thưởng "Chào bạn mới!" khi mua.
 - Linh vật đi cùng bé trong mọi bài học: đứng cạnh câu hỏi, nói câu cổ vũ, reo lên khi bé làm đúng.
 
 Thêm trong MVP:
-- Mỗi linh vật có **tính cách và câu nói riêng** (ví dụ Trâu Cần Mẫn "Chăm chỉ từng bước là đúng thôi!", Rồng Ngọc thích số lớn). Câu gợi ý khi bé sai vẫn theo kiểu lỗi ở mục 6, nhưng nói bằng giọng của linh vật đang đi cùng.
+- Mỗi linh vật có **tính cách và câu nói riêng** (ví dụ Trâu Edison chăm chỉ, Rồng Gauss mê số lớn). Câu gợi ý khi bé sai vẫn theo kiểu lỗi ở mục 6, nhưng nói bằng giọng của linh vật đang đi cùng.
 - Linh vật đã có **sống trong làng**: đứng ở công trình bé vừa xây, bấm vào thì nói chuyện.
 - Linh vật xuất hiện ở màn chọn hồ sơ, màn kết thúc bài và khi giữ được chuỗi ngày.
 

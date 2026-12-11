@@ -3,18 +3,18 @@
 const ZD = (() => {
 let uid = 0;
 const LIST = [
-  { k: 'ty',   chi: 'Tý',   n: 'Chuột Tí Tách', a: 'Chuột', say: 'Tí tách tí tách, đếm nhanh mà chắc!' },
-  { k: 'suu',  chi: 'Sửu',  n: 'Trâu Cần Mẫn',  a: 'Trâu', say: 'Chăm chỉ từng bước là đúng thôi!' },
-  { k: 'dan',  chi: 'Dần',  n: 'Hổ Dũng Cảm',   a: 'Hổ', say: 'Bài khó à? Hổ không sợ!' },
-  { k: 'mao',  chi: 'Mão',  n: 'Mèo Tam Thể',   a: 'Mèo', say: 'Nhìn kỹ đề bài nào, meo!' },
-  { k: 'thin', chi: 'Thìn', n: 'Rồng Ngọc',     a: 'Rồng', say: 'Số càng lớn, rồng càng thích!' },
-  { k: 'ti',   chi: 'Tỵ',   n: 'Rắn Thông Thái',a: 'Rắn', say: 'Nghĩ thêm một chút, đúng thêm nhiều chút.' },
-  { k: 'ngo',  chi: 'Ngọ',  n: 'Ngựa Bền Bỉ',a: 'Ngựa', say: 'Cùng nhau về đích nào!' },
-  { k: 'mui',  chi: 'Mùi',  n: 'Dê Bông',       a: 'Dê', say: 'Bình tĩnh nhé, mình làm được mà.' },
-  { k: 'than', chi: 'Thân', n: 'Khỉ Lém Lỉnh',  a: 'Khỉ', say: 'Có mẹo hay đây, thử xem!' },
-  { k: 'dau',  chi: 'Dậu',  n: 'Gà Gáy Sớm',    a: 'Gà', say: 'Ò ó o! Dậy luyện toán thôi!' },
-  { k: 'tuat', chi: 'Tuất', n: 'Chó Trung Thành',a: 'Chó', say: 'Mình luôn ở bên cậu!' },
-  { k: 'hoi',  chi: 'Hợi',  n: 'Heo Ú Nu',      a: 'Heo', say: 'Làm xong rồi mình ăn bánh nhé!' },
+  { k: 'ty', chi: 'Tý', n: 'Chuột Einstein', who: 'Albert Einstein', role: 'nhà vật lý', say: 'Tôi không có tài năng gì đặc biệt. Tôi chỉ say mê tò mò.' },
+  { k: 'suu', chi: 'Sửu', n: 'Trâu Edison', who: 'Thomas Edison', role: 'nhà phát minh', say: 'Thiên tài là 1% cảm hứng và 99% mồ hôi.' },
+  { k: 'dan', chi: 'Dần', n: 'Hổ Curie', who: 'Marie Curie', role: 'nhà khoa học, hai lần đoạt giải Nobel', say: 'Chúng ta phải kiên trì và trên hết là tin vào chính mình.' },
+  { k: 'mao', chi: 'Mão', n: 'Mèo Katherine', who: 'Katherine Johnson', role: 'nhà toán học của NASA', say: 'Hãy yêu việc mình làm, rồi bạn sẽ làm tốt nhất.' },
+  { k: 'thin', chi: 'Thìn', n: 'Rồng Gauss', who: 'Carl Friedrich Gauss', role: 'nhà toán học', say: 'Niềm vui lớn nhất không nằm ở hiểu biết, mà ở chính việc học.' },
+  { k: 'ti', chi: 'Tỵ', n: 'Rắn Khổng Tử', who: 'Khổng Tử', role: 'nhà giáo dục', say: 'Học rồi thường xuyên ôn luyện, chẳng phải là vui sao?' },
+  { k: 'ngo', chi: 'Ngọ', n: 'Ngựa Newton', who: 'Isaac Newton', role: 'nhà vật lý', say: 'Tôi nhìn xa hơn nhờ đứng trên vai những người khổng lồ.' },
+  { k: 'mui', chi: 'Mùi', n: 'Dê Euclid', who: 'Euclid', role: 'nhà toán học', say: 'Không có đường tắt nào đến với hình học.' },
+  { k: 'than', chi: 'Thân', n: 'Khỉ Archimedes', who: 'Archimedes', role: 'nhà toán học', say: 'Eureka! Tôi tìm ra rồi!' },
+  { k: 'dau', chi: 'Dậu', n: 'Gà Pasteur', who: 'Louis Pasteur', role: 'nhà khoa học', say: 'May mắn chỉ đến với người đã chuẩn bị.' },
+  { k: 'tuat', chi: 'Tuất', n: 'Chó Keller', who: 'Helen Keller', role: 'nhà văn', say: 'Một mình, ta làm được rất ít; cùng nhau, ta làm được rất nhiều.' },
+  { k: 'hoi', chi: 'Hợi', n: 'Heo Hawking', who: 'Stephen Hawking', role: 'nhà vật lý', say: 'Hãy ngước nhìn các vì sao, đừng cúi nhìn đôi chân.' },
 ];
 // màu: b thân, l sáng, d đậm, m mõm/bụng, x điểm nhấn
 const C = {
