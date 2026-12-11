@@ -1,0 +1,50 @@
+# Ghi chú cho Claude Code
+
+Đọc README.md trước. Mọi giao diện, nội dung và ghi chú viết bằng tiếng Việt.
+
+## Quy ước
+
+- Không đặt dấu phẩy trước "và" hay "cho tới" ở cuối một chuỗi liệt kê.
+- Chỉ sửa đúng phần được yêu cầu; giữ giải pháp đơn giản nhất.
+- Trước khi hỏi chủ dự án chọn giữa các phương án, trình bày bảng so sánh theo cùng bộ tiêu chí.
+
+## Luồng làm việc
+
+- Sửa giao diện trong `src/index.html`; logic thuần trong `src/lib/`. Chạy `npm test` sau khi đụng vào `src/lib/`.
+- Sửa câu hỏi trong `content/` rồi `npm run bank`. Không sửa tay `public/bank.json`.
+- Trang là một file HTML tự chứa: CSS và JS nằm trong trang, chỉ tải thêm `bank.json` và `img/`. Không dùng CDN ngoài danh sách cho phép của artifact (xem dưới).
+
+## Dữ liệu
+
+- Câu trắc nghiệm: `{id,t:'mc',cd,rq,lv,q,img,o,k,td}`. Câu tự luận: `{id,t:'tl',cd,rq,lv,q,b,f,a,s,td,giai}`.
+  `cd` chủ đề chính, `rq` chủ đề tối thiểu bé phải học rồi, `lv` mức 1–3, `td` tư duy giải, `f` các ô trả lời `[nhãn, đáp án (| nhiều cách), kiểu]`.
+- Kiểu ô: `n` số, `s` dấu > < =, `seq` dãy có thứ tự, `set` tập không thứ tự, `t` chữ, `ds` Đúng/Sai. Điểm mỗi câu = 10/n; phụ huynh chỉnh được điểm câu tự luận.
+- Lưu trữ: trong artifact dùng `window.claude.use('db')` (tài liệu `data/users/<uid>/main`, bộ sưu tập con `profiles`, `attempts`); ngoài artifact dùng `localStorage` (khoá `nhd3`, `nhd3-cur`, `nhd3-pid`).
+
+## Luật game (`src/lib/game.js`)
+
+- XP mỗi câu đúng theo mức {1:4, 2:6, 3:10}; câu đã từng đúng hoặc chế độ làm lại được một nửa.
+- Thưởng: hoàn thành +20, điểm 10 +30, thử thách ngày +20 XP và +10 xu (một lần mỗi ngày). Xu = XP/10. Ngưỡng cấp need(L) = 60·L·(L−1).
+- 6 linh vật (Bạn Cú miễn phí, Mèo Mun 40, Rùa Xanh 70, Cáo Cam 110, Gấu Trúc 160, Rồng Con 240 xu), 10 huy hiệu, chuỗi ngày, sao vùng ở 5/7/9 điểm.
+- Không thưởng tốc độ. Giữ nguyên tắc này.
+
+## Bố cục: bài học về cuộn trên iPhone
+
+Ứng dụng Claude trên iPhone kéo khung cao bằng chiều cao trang báo lên và tự cuộn khung. Trình xem ngừng báo chiều cao (khung bị khoá ở lần đo đầu) nếu trang:
+- có phần tử `position:fixed` phủ kín hoặc nằm ngoài đáy trang;
+- có phần tử `absolute` thò xuống dưới đáy trang;
+- có phần tử cao bằng khung mà tự cuộn bên trong;
+- đổi chiều cao khi khung đổi kích thước (vì vậy có `scrollbar-gutter:stable`).
+
+Vì thế toàn bộ trang chạy theo dòng bình thường: chế độ Bé thay chỗ phần phụ huynh, hộp thoại và bảng thưởng là `absolute` trong trang, nội dung trong `<details>` đóng được `display:none`. Không thêm `position:fixed`, `100vh` hay thanh tab dính đáy.
+
+## Publish lên artifact
+
+Artifact slug `27f3a824-bb00-453c-8cb5-cd05e53d3e65`. Publish các file trong `dist/` (index.html, bank.json, img/*.png) với capabilities `{db:{}, user:{}}`.
+Trang chỉ được tải script từ cdnjs.cloudflare.com, cdn.jsdelivr.net, unpkg.com; font từ Google Fonts; không gọi mạng ra ngoài; `window.print` và tải file bị chặn; hash chỉ dùng tên đơn (`#tao-de`, `#ket-qua`, `#tien-bo`, `#ngan-hang`, `#lam-bai`, `#nha-be`).
+
+## Lộ trình đề xuất
+
+Gói 1: hộp thẻ nhớ (ôn ngắt quãng), chẩn đoán lỗi sai theo từng phương án nhiễu, đấu Boss bảng cửu chương.
+Gói 2: đồ dùng học toán ảo (chia kẹo, xoay kim đồng hồ, cân đĩa, thanh băng giấy), mở rộng Học kỳ II (Bài 45–81).
+Khác: bảng nháp ngón tay, truyện phiêu lưu theo chương, khu vườn của bé, thử thách gia đình, thẻ tuần cho phụ huynh.
