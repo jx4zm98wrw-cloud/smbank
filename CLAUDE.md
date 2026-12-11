@@ -38,11 +38,11 @@
 
 Vì thế toàn bộ trang chạy theo dòng bình thường: chế độ Bé thay chỗ phần phụ huynh, hộp thoại và bảng thưởng là `absolute` trong trang, nội dung trong `<details>` đóng được `display:none`.
 
-Ngoại lệ đã chốt (11/12/2026): bản chính chạy trên Vercel, nên trên điện thoại thanh tab cố định ở đáy màn hình (`nav.tabs` `position:fixed`, có đệm `env(safe-area-inset-bottom)`). Thanh này làm khung artifact trên iPhone bị khoá cuộn lại, cảnh chế độ Bé cũng phủ kín màn hình bằng `100svh`; vì vậy artifact dừng ở bản v9 và không publish bản mới lên artifact nữa trừ khi chủ dự án yêu cầu.
+Ngoại lệ đã chốt (11/12/2026): bản chính chạy trên Vercel, nên trên điện thoại thanh tab dính ở đáy màn hình (`nav.tabs` `position:sticky;bottom:0`, đứng cuối `#parent` nhờ `order`, có đệm `env(safe-area-inset-bottom)`). Thanh này làm khung artifact trên iPhone bị khoá cuộn lại, cảnh chế độ Bé cũng phủ kín màn hình bằng `100svh`; vì vậy artifact dừng ở bản v9 và không publish bản mới lên artifact nữa trừ khi chủ dự án yêu cầu.
 
 ## Bài học về cuộn trên Safari iPhone (bản Vercel)
 
-Không đặt `overflow` (kể cả `overflow-x:clip`) hay `position:relative` lên `html`/`body`. Safari iPhone coi trang như không có chỗ cuộn: kéo thì thấy nội dung nhưng thả ra lại bật về chỗ cũ. Chặn tràn ngang bằng `#parent,#kid{overflow-x:clip}`. Hộp thoại, bảng thưởng và pháo hoa trên bản Vercel dùng `position:fixed`.
+Không đặt `overflow` (kể cả `overflow-x:clip`) hay `position:relative` lên `html`/`body`. Safari iPhone coi trang như không có chỗ cuộn: kéo thì thấy nội dung nhưng thả ra lại bật về chỗ cũ. Chặn tràn ngang bằng `#parent,#kid{overflow-x:clip}`. Hộp thoại, bảng thưởng và pháo hoa trên bản Vercel dùng `position:fixed`. Thanh tab thì không dùng `position:fixed` (đã thử, Safari vẫn bật trang về): nó là con trực tiếp của `#parent` (cột flex, `min-height:100svh`), `sticky` ở đáy trên điện thoại và không có thanh cuộn bên trong.
 
 ## Publish lên artifact
 

@@ -16,7 +16,7 @@
 :root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1426);--ink:light-dark(#16213e,#e8ecfb);--mute:light-dark(#5b6584,#a3acc9);--line:light-dark(#e3e7f2,#273152);--soft:light-dark(#f3f5fb,#171f38);--blue:light-dark(#2c4bd8,#7f9bff);--coral:#ff6f4f;--green:light-dark(#1f9d5a,#53d590);--amber:light-dark(#b9780a,#f4bd4f);--red:light-dark(#d8392f,#ff7469)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-html,body{margin:0}#parent,#kid{overflow-x:clip}
+html,body{margin:0}#parent,#kid{overflow-x:clip}#parent{display:flex;flex-direction:column;min-height:100svh}#parent>main{flex:1 0 auto;width:100%}
 body.kon #parent{display:none}body.kon{background:#8fd27f}
 body{background:var(--bg);color:var(--ink);font:16px/1.55 "Be Vietnam Pro",system-ui,sans-serif}
 h1,h2,h3{font-family:"Baloo 2","Be Vietnam Pro",sans-serif;line-height:1.1;margin:0;letter-spacing:-.01em}
@@ -29,7 +29,7 @@ button,input,select{font:inherit;color:inherit}
 .btn.main{background:var(--blue);border-color:var(--blue);color:light-dark(#fff,#0f1426)}
 .btn.go{background:var(--coral);border-color:var(--coral);color:#fff;font-size:17px;padding:11px 22px;border-radius:14px}
 .btn[disabled]{opacity:.45;cursor:not-allowed}
-.top{border-bottom:1px solid var(--line)}
+.top{}nav.tabs{border-bottom:1px solid var(--line)}
 .top .tw{display:flex;flex-wrap:wrap;gap:10px 20px;align-items:center;justify-content:space-between;padding-top:14px;padding-bottom:6px}
 .brand{display:flex;gap:12px;align-items:center}.brand svg{width:54px;height:54px;flex:none}
 .brand h1{font-size:clamp(24px,3.2vw,32px)}.brand p{margin:0;color:var(--mute);font-size:14px}
@@ -255,13 +255,13 @@ nav.tabs .ls{display:none}
  .top .tw{padding-top:10px;padding-bottom:10px;gap:8px 10px}
  .brand{gap:8px}.brand svg{width:38px;height:38px}.brand h1{font-size:21px}.brand p{font-size:12.5px}
  .kid{width:100%;gap:6px}.kid label{display:none}.kid .sel{flex:1;min-height:46px}#addProf{min-height:46px;padding:6px 12px}#toKid{min-height:46px;padding:8px 16px}#addProf .lf{display:none}
- nav.tabs{position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--bg);border-top:1px solid var(--line);box-shadow:0 -4px 16px rgba(20,30,60,.08)}
- nav.tabs .wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;padding:4px 4px max(6px,env(safe-area-inset-bottom))}
+ nav.tabs{order:9;position:sticky;bottom:0;z-index:30;background:var(--bg);border-top:1px solid var(--line);border-bottom:0;box-shadow:0 -4px 16px rgba(20,30,60,.08)}
+ nav.tabs .wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;overflow:visible;padding:4px 4px max(6px,env(safe-area-inset-bottom))}
  .toast{bottom:calc(88px + env(safe-area-inset-bottom))}
  nav.tabs a{display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 2px;border:0;font-size:12.5px;border-radius:12px}
  nav.tabs a.on{color:var(--coral);border:0;background:color-mix(in srgb,var(--coral) 9%,transparent)}
  nav.tabs svg{display:block}nav.tabs .lf{display:none}nav.tabs .ls{display:block}
- main{padding:16px 0 calc(96px + env(safe-area-inset-bottom))}
+ main{padding:16px 0 24px}
  h2{font-size:23px}h3{font-size:18px;margin:18px 0 8px}.lead{font-size:14px;margin-bottom:12px}
  .card{padding:14px;border-radius:16px}.cols,.hero{gap:12px}
  .ways{gap:8px}.way{grid-template-columns:44px minmax(0,1fr);padding:10px 12px;border-radius:14px}.way svg{width:44px;height:38px}.way b{font-size:16px}.way span{font-size:13px}
@@ -289,8 +289,8 @@ nav.tabs .ls{display:none}
  <div class="brand" id="brand"></div>
  <div class="kid"><label for="prof">Hồ sơ của bé</label><select class="sel" id="prof"></select><button class="btn" id="addProf" aria-label="Thêm bé"><span class="plus">＋</span><span class="lf"> Thêm bé</span></button><button class="btn go" id="toKid">Nhà của bé</button></div>
 </div>
-<nav class="tabs"><div class="wrap" id="tabs"><a href="#tao-de" data-v="tao-de"><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="3"/><path d="M12 8v8M8 12h8"/></svg><span class="lf">Tạo đề</span><span class="ls">Tạo đề</span></a><a href="#ket-qua" data-v="ket-qua"><svg viewBox="0 0 24 24"><path d="M12 3l2.6 5.4 5.9.8-4.3 4.1 1 5.8L12 16.3 6.8 19.1l1-5.8-4.3-4.1 5.9-.8z"/></svg><span class="lf">Kết quả</span><span class="ls">Kết quả</span></a><a href="#tien-bo" data-v="tien-bo"><svg viewBox="0 0 24 24"><path d="M4 19h16"/><path d="M5 15l4-5 4 3 6-7"/></svg><span class="lf">Tiến bộ</span><span class="ls">Tiến bộ</span></a><a href="#ngan-hang" data-v="ngan-hang"><svg viewBox="0 0 24 24"><path d="M5 4h10a3 3 0 013 3v13H8a3 3 0 01-3-3z"/><path d="M5 17a3 3 0 013-3h10"/></svg><span class="lf">Ngân hàng câu hỏi</span><span class="ls">Câu hỏi</span></a></div></nav>
 </header>
+<nav class="tabs"><div class="wrap" id="tabs"><a href="#tao-de" data-v="tao-de"><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="3"/><path d="M12 8v8M8 12h8"/></svg><span class="lf">Tạo đề</span><span class="ls">Tạo đề</span></a><a href="#ket-qua" data-v="ket-qua"><svg viewBox="0 0 24 24"><path d="M12 3l2.6 5.4 5.9.8-4.3 4.1 1 5.8L12 16.3 6.8 19.1l1-5.8-4.3-4.1 5.9-.8z"/></svg><span class="lf">Kết quả</span><span class="ls">Kết quả</span></a><a href="#tien-bo" data-v="tien-bo"><svg viewBox="0 0 24 24"><path d="M4 19h16"/><path d="M5 15l4-5 4 3 6-7"/></svg><span class="lf">Tiến bộ</span><span class="ls">Tiến bộ</span></a><a href="#ngan-hang" data-v="ngan-hang"><svg viewBox="0 0 24 24"><path d="M5 4h10a3 3 0 013 3v13H8a3 3 0 01-3-3z"/><path d="M5 17a3 3 0 013-3h10"/></svg><span class="lf">Ngân hàng câu hỏi</span><span class="ls">Câu hỏi</span></a></div></nav>
 <main class="wrap">
  <div id="banner" class="banner" hidden></div>
  <div id="resume"></div>
