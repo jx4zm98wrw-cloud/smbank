@@ -34,11 +34,11 @@
 - có phần tử `position:fixed` phủ kín hoặc nằm ngoài đáy trang;
 - có phần tử `absolute` thò xuống dưới đáy trang;
 - có phần tử cao bằng khung mà tự cuộn bên trong;
-- đổi chiều cao khi khung đổi kích thước (vì vậy có `scrollbar-gutter:stable`).
+- đổi chiều cao khi khung đổi kích thước (bản artifact v9 dùng `scrollbar-gutter:stable`; bản Vercel đã bỏ vì nó để lộ một dải màu ở mép phải).
 
 Vì thế toàn bộ trang chạy theo dòng bình thường: chế độ Bé thay chỗ phần phụ huynh, hộp thoại và bảng thưởng là `absolute` trong trang, nội dung trong `<details>` đóng được `display:none`.
 
-Ngoại lệ đã chốt (11/12/2026): bản chính chạy trên Vercel, nên trên điện thoại thanh tab cố định ở đáy màn hình (`nav.tabs` `position:fixed`, có đệm `env(safe-area-inset-bottom)`). Thanh này làm khung artifact trên iPhone bị khoá cuộn lại, vì vậy artifact dừng ở bản v9 và không publish bản mới lên artifact nữa trừ khi chủ dự án yêu cầu.
+Ngoại lệ đã chốt (11/12/2026): bản chính chạy trên Vercel, nên trên điện thoại thanh tab cố định ở đáy màn hình (`nav.tabs` `position:fixed`, có đệm `env(safe-area-inset-bottom)`). Thanh này làm khung artifact trên iPhone bị khoá cuộn lại, cảnh chế độ Bé cũng phủ kín màn hình bằng `100svh`; vì vậy artifact dừng ở bản v9 và không publish bản mới lên artifact nữa trừ khi chủ dự án yêu cầu.
 
 ## Publish lên artifact
 
