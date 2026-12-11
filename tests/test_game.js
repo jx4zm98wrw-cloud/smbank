@@ -1,7 +1,7 @@
 const GM=require('../src/lib/game.js'),B=require('../public/bank.json'),E=require('../src/lib/engine.js');const qi=Object.fromEntries(B.q.map(q=>[q.id,q]));
 const earned=(a,id)=>a.ovr&&a.ovr[id]!=null?a.ovr[id]:(a.auto[id]??0);const total=a=>a.items.reduce((s,it)=>s+earned(a,it.id),0);
 const mk=(ids,okN,kind,t,cds)=>{const pts=10/ids.length;return {id:'a'+t,done:true,ended:t,started:t,cfg:{kind,cds},items:ids.map(id=>({id})),ans:Object.fromEntries(ids.map(id=>[id,0])),auto:Object.fromEntries(ids.map((id,i)=>[id,i<okN?pts:0])),ovr:{}}};
-let prof={name:'Bo',xp:0,coins:0,owned:['cu'],buddy:'cu',badges:[]};const day=86400000,t0=new Date(2026,11,1,9).getTime();const atts=[];
+let prof={name:'Bo',xp:0,coins:0,owned:['dau'],buddy:'dau',badges:[]};const day=86400000,t0=new Date(2026,11,1,9).getTime();const atts=[];
 // ngày 1: đề cấp sẵn 25 câu đúng hết
 const de1=B.de[0].ids;let a=mk(de1,25,'assign',t0);let r=GM.reward(prof,a,atts,qi,earned,total);console.log('bài 1',r.rw);prof=r.prof;atts.unshift(a);
 // cùng đề làm lại: XP câu đã đúng chỉ còn nửa
@@ -16,5 +16,12 @@ console.log('sao vùng 3',GM.regionStars(atts,total,3),'vùng 1',GM.regionStars(
 // sửa sai
 a=mk(['1-1','1-2'],2,'retry',t0+2*day+9500);r=GM.reward(prof,a,atts,qi,earned,total);console.log('retry',r.rw);prof=r.prof;atts.unshift(a);
 console.log('hồ sơ',{xp:prof.xp,coins:prof.coins,streak:prof.streak,badges:prof.badges},GM.level(prof.xp));
-console.log('mua rùa',GM.buy(prof,'rua').err||'ok','mua rồng',GM.buy(prof,'rong').err||'ok');
+console.log('mua chuột',GM.buy(prof,'ty').err||'ok','mua rồng',GM.buy(prof,'thin').err||'ok','mua lại gà',GM.buy(prof,'dau').err);
+const assert=require('assert');
+assert.equal(GM.chiOf(2017),'dau');assert.equal(GM.chiOf(2018),'tuat');assert.equal(GM.chiOf(2020),'ty');assert.equal(GM.chiOf(2024),'thin');
+const old={owned:['cu','meo','rua','gau'],buddy:'rua',coins:5};const m=GM.migrate(old);
+assert.deepEqual(m.owned,['mao']);assert.equal(m.coins,5+70+160);assert.equal(m.buddy,'mao');assert.deepEqual(GM.migrate(m),m);
+const m2=GM.migrate({owned:['cu'],buddy:'cu',coins:0});assert.deepEqual(m2.owned,[]);assert.equal(m2.buddy,null);
+const s1=GM.start(m2,'tuat');assert.deepEqual(s1.owned,['tuat']);assert.equal(s1.buddy,'tuat');assert.deepEqual(GM.start(s1,'ty').owned,['tuat']);
+assert.equal(GM.BUDDIES.length,12);console.log('con giáp: chuyển đổi và tặng bạn đầu tiên ok');
 for(const x of [0,99,100,299,300,1000,5000])console.log(x,GM.level(x).L,GM.level(x).title);

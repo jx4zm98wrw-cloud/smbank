@@ -136,14 +136,14 @@ Chất liệu đời sống Việt cho lời văn: chợ, tiền nghìn đồng,
 
 Linh vật là phần bé thích nhất ở bản hiện tại, nên giữ nguyên và đưa lên làm trung tâm của Làng Toán.
 
+Đã chốt (11/12/2026): linh vật là **12 con giáp** (`src/lib/zodiac.js`, xem `docs/design/Linh_vat_12_con_giap.png`), mỗi con có tên, câu cửa miệng và 4 biểu cảm (thường, vui, cổ vũ, suy nghĩ). Con giáp của bé được tặng (gợi ý theo năm sinh), các con khác đổi bằng xu. Bạn Cú là thầy giáo của ứng dụng.
+
 Giữ nguyên từ bản hiện tại:
-- 6 linh vật và giá: Bạn Cú (miễn phí), Mèo Mun 40, Rùa Xanh 70, Cáo Cam 110, Gấu Trúc 160, Rồng Con 240 xu.
-- Hình vẽ SVG với các biểu cảm (vui, cổ vũ, nháy mắt, lắc lư) từ hàm `creature()`.
 - Cửa hàng linh vật, chọn bạn đồng hành, bảng thưởng "Chào bạn mới!" khi mua.
 - Linh vật đi cùng bé trong mọi bài học: đứng cạnh câu hỏi, nói câu cổ vũ, reo lên khi bé làm đúng.
 
 Thêm trong MVP:
-- Mỗi linh vật có **tính cách và câu nói riêng** (ví dụ Rùa Xanh "Chậm mà chắc nhé!", Rồng Con thích số lớn). Câu gợi ý khi bé sai vẫn theo kiểu lỗi ở mục 6, nhưng nói bằng giọng của linh vật đang đi cùng.
+- Mỗi linh vật có **tính cách và câu nói riêng** (ví dụ Trâu Cần Mẫn "Chăm chỉ từng bước là đúng thôi!", Rồng Ngọc thích số lớn). Câu gợi ý khi bé sai vẫn theo kiểu lỗi ở mục 6, nhưng nói bằng giọng của linh vật đang đi cùng.
 - Linh vật đã có **sống trong làng**: đứng ở công trình bé vừa xây, bấm vào thì nói chuyện.
 - Linh vật xuất hiện ở màn chọn hồ sơ, màn kết thúc bài và khi giữ được chuỗi ngày.
 
@@ -180,7 +180,7 @@ Không thu thập thông tin cá nhân của bé ngoài tên gọi ở nhà.
 |---|---|---|
 | M0 | Khung Vite + PWA, chuyển `legacy/`, Supabase (bảng, RLS), đăng nhập phụ huynh | Deploy Vercel; RLS chặn đọc chéo gia đình (kiểm bằng SQL) |
 | M1 | 20 khuôn sinh câu + kiểm thử; dữ liệu con đường học | 10 000 câu/khuôn qua kiểm thử |
-| M2 | Màn bài học (5 dạng câu, vở ô li) có linh vật đi cùng, gợi ý theo kiểu lỗi, kết thúc bài; chuyển 6 linh vật, cửa hàng và hình vẽ sang ứng dụng mới | Chơi hết một kỹ năng trên Safari iPhone và Chrome |
+| M2 | Màn bài học (5 dạng câu, vở ô li) có linh vật đi cùng, gợi ý theo kiểu lỗi, kết thúc bài; chuyển 12 con giáp, cửa hàng và hình vẽ sang ứng dụng mới | Chơi hết một kỹ năng trên Safari iPhone và Chrome |
 | M3 | Con đường học, ôn lặp, mục tiêu ngày, chuỗi ngày, ngày nghỉ | Mô phỏng 30 ngày bằng kiểm thử (đổi đồng hồ) |
 | M4 | Làng Toán, khu phụ huynh, tính cách và câu nói của từng linh vật, linh vật sống trong làng | Thử với một bé thật trong một tuần |
 

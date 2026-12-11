@@ -10,7 +10,7 @@ function build() {
     if (!html.includes(ph)) throw new Error('Thiếu chỗ chèn ' + ph + ' trong src/index.html');
   html = html
     .replace('/*GRADE*/', () => rd('src/lib/grade.js'))
-    .replace('/*ENGINE*/', () => rd('src/lib/engine.js') + '\n' + rd('src/lib/game.js'));
+    .replace('/*ENGINE*/', () => rd('src/lib/engine.js') + '\n' + rd('src/lib/game.js') + '\n' + rd('src/lib/zodiac.js'));
   fs.rmSync(dist, { recursive: true, force: true });
   fs.mkdirSync(path.join(dist, 'img'), { recursive: true });
   fs.writeFileSync(path.join(dist, 'index.html'), html);

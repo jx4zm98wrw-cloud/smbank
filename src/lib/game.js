@@ -3,7 +3,19 @@ const XPQ={1:4,2:6,3:10};
 const TITLES=['Mầm non toán học','Bạn nhỏ chăm chỉ','Nhà thám hiểm số','Hiệp sĩ phép tính','Thuyền trưởng bảng nhân','Phù thủy con số','Đại sư Toán 3'];
 const need=L=>60*L*(L-1);              // XP cần để đạt cấp L
 function level(xp){let L=1;while(need(L+1)<=xp)L++;return {L,title:TITLES[Math.min(L,TITLES.length)-1],from:need(L),to:need(L+1),pct:(xp-need(L))/(need(L+1)-need(L))}}
-const BUDDIES=[{k:'cu',n:'Bạn Cú',p:0},{k:'meo',n:'Mèo Mun',p:40},{k:'rua',n:'Rùa Xanh',p:70},{k:'cao',n:'Cáo Cam',p:110},{k:'gau',n:'Gấu Trúc',p:160},{k:'rong',n:'Rồng Con',p:240}];
+// 12 con giáp; con giáp của bé được tặng, các bạn còn lại đổi bằng xu. Bạn Cú là thầy giáo, không nằm trong danh sách.
+const BUDDIES=[{k:'ty',chi:'Tý',n:'Chuột Tí Tách',p:40},{k:'suu',chi:'Sửu',n:'Trâu Cần Mẫn',p:60},{k:'dan',chi:'Dần',n:'Hổ Dũng Cảm',p:80},{k:'mao',chi:'Mão',n:'Mèo Tam Thể',p:100},{k:'thin',chi:'Thìn',n:'Rồng Ngọc',p:300},{k:'ti',chi:'Tỵ',n:'Rắn Thông Thái',p:120},
+ {k:'ngo',chi:'Ngọ',n:'Ngựa Bền Bỉ',p:140},{k:'mui',chi:'Mùi',n:'Dê Bông',p:160},{k:'than',chi:'Thân',n:'Khỉ Lém Lỉnh',p:180},{k:'dau',chi:'Dậu',n:'Gà Gáy Sớm',p:200},{k:'tuat',chi:'Tuất',n:'Chó Trung Thành',p:220},{k:'hoi',chi:'Hợi',n:'Heo Ú Nu',p:250}];
+// con giáp theo năm sinh dương lịch (gợi ý; bé sinh trước Tết có thể thuộc năm trước)
+const chiOf=y=>BUDDIES[(((+y-4)%12)+12)%12].k;
+// chuyển hồ sơ từ bộ 6 linh vật cũ: Mèo Mun -> Mèo Tam Thể, Rồng Con -> Rồng Ngọc, Rùa/Cáo/Gấu hoàn xu
+const OLD={meo:'mao',rong:'thin'},REFUND={rua:70,cao:110,gau:160};
+function migrate(prof){if(prof.zv===1)return prof;const p=JSON.parse(JSON.stringify(prof));const owned=[];let refund=0;
+ for(const k of p.owned||[]){if(OLD[k])owned.push(OLD[k]);else if(REFUND[k])refund+=REFUND[k];else if(BUDDIES.some(b=>b.k===k))owned.push(k)}
+ p.owned=[...new Set(owned)];p.coins=(p.coins||0)+refund;if(refund)p.refund=refund;
+ p.buddy=OLD[p.buddy]||(BUDDIES.some(b=>b.k===p.buddy)?p.buddy:null);if(!p.buddy&&p.owned.length)p.buddy=p.owned[0];p.zv=1;return p}
+// tặng con giáp đầu tiên (chỉ khi bé chưa có bạn nào)
+function start(prof,k){const p=JSON.parse(JSON.stringify(prof));if((p.owned||[]).length||!BUDDIES.some(b=>b.k===k))return p;p.owned=[k];p.buddy=k;p.zv=1;return p}
 const REG={1:'Đồi Số Đếm',2:'Rừng Bảng Nhân',3:'Thung Lũng Hình',4:'Sông Nhân Chia',5:'Chợ Đo Lường',6:'Núi Nghìn Sao'};
 const BADGES=[
  {k:'first',n:'Bước đầu tiên',d:'Nộp bài đầu tiên',g:'1',c:'#3d7bfd'},
@@ -40,11 +52,11 @@ function reward(prof,a,prev,qi,earned,total){
  give('first');if(all.some(x=>total(x)>=9.95))give('perfect');if(p.streak.n>=3)give('streak3');if(p.streak.n>=7)give('streak7');
  if(all.filter(x=>x.cfg?.kind!=='retry').length>=10)give('tests10');if((p.fixes||0)>=1)give('fixer');if((p.dailyN||0)>=5)give('daily5');
  const rs=[1,2,3,4,5,6].map(c=>regionStars(all,total,c));if(rs.some(s=>s===3))give('star3');if(rs.every(s=>s>=1))give('explorer');
- if((p.owned||['cu']).length>=3)give('friends');
+ if((p.owned||[]).length>=3)give('friends');
  p.badges=[...had,...got];
  return {rw:{xp,coins,bonus,before:before.L,after:after.L,badges:got,streak:p.streak.n},prof:p}}
-function buy(prof,k){const b=BUDDIES.find(x=>x.k===k);const p=JSON.parse(JSON.stringify(prof));p.owned=p.owned||['cu'];
+function buy(prof,k){const b=BUDDIES.find(x=>x.k===k);const p=JSON.parse(JSON.stringify(prof));p.owned=p.owned||[];
  if(!b||p.owned.includes(k))return {err:'Đã có'};if((p.coins||0)<b.p)return {err:'Chưa đủ xu'};
  p.coins-=b.p;p.owned.push(k);p.buddy=k;const got=[];if(p.owned.length>=3&&!(p.badges||[]).includes('friends')){got.push('friends');p.badges=[...(p.badges||[]),'friends']}return {prof:p,badges:got}}
-return {level,reward,buy,regionStars,dayKey,prevDay,BUDDIES,REG,BADGES,XPQ,need};})();
+return {level,reward,buy,start,migrate,chiOf,regionStars,dayKey,prevDay,BUDDIES,REG,BADGES,XPQ,need};})();
 if(typeof module!=='undefined')module.exports=GM;
