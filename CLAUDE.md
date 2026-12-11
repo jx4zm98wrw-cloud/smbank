@@ -40,6 +40,10 @@ Vì thế toàn bộ trang chạy theo dòng bình thường: chế độ Bé th
 
 Ngoại lệ đã chốt (11/12/2026): bản chính chạy trên Vercel, nên trên điện thoại thanh tab cố định ở đáy màn hình (`nav.tabs` `position:fixed`, có đệm `env(safe-area-inset-bottom)`). Thanh này làm khung artifact trên iPhone bị khoá cuộn lại, cảnh chế độ Bé cũng phủ kín màn hình bằng `100svh`; vì vậy artifact dừng ở bản v9 và không publish bản mới lên artifact nữa trừ khi chủ dự án yêu cầu.
 
+## Bài học về cuộn trên Safari iPhone (bản Vercel)
+
+Không đặt `overflow` (kể cả `overflow-x:clip`) hay `position:relative` lên `html`/`body`. Safari iPhone coi trang như không có chỗ cuộn: kéo thì thấy nội dung nhưng thả ra lại bật về chỗ cũ. Chặn tràn ngang bằng `#parent,#kid{overflow-x:clip}`. Hộp thoại, bảng thưởng và pháo hoa trên bản Vercel dùng `position:fixed`.
+
 ## Publish lên artifact
 
 Artifact slug `27f3a824-bb00-453c-8cb5-cd05e53d3e65`. Publish các file trong `dist/` (index.html, bank.json, img/*.png) với capabilities `{db:{}, user:{}}`.

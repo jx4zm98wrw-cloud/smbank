@@ -16,9 +16,9 @@
 :root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1426);--ink:light-dark(#16213e,#e8ecfb);--mute:light-dark(#5b6584,#a3acc9);--line:light-dark(#e3e7f2,#273152);--soft:light-dark(#f3f5fb,#171f38);--blue:light-dark(#2c4bd8,#7f9bff);--coral:#ff6f4f;--green:light-dark(#1f9d5a,#53d590);--amber:light-dark(#b9780a,#f4bd4f);--red:light-dark(#d8392f,#ff7469)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-html,body{margin:0}body{position:relative}
+html,body{margin:0}#parent,#kid{overflow-x:clip}
 body.kon #parent{display:none}body.kon{background:#8fd27f}
-body{background:var(--bg);color:var(--ink);font:16px/1.55 "Be Vietnam Pro",system-ui,sans-serif;overflow-x:clip}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "Be Vietnam Pro",system-ui,sans-serif}
 h1,h2,h3{font-family:"Baloo 2","Be Vietnam Pro",sans-serif;line-height:1.1;margin:0;letter-spacing:-.01em}
 h2{font-size:30px;margin-bottom:6px}h3{font-size:20px;margin:22px 0 10px}
 button,input,select{font:inherit;color:inherit}
@@ -91,7 +91,7 @@ details:not([open])>:not(summary){display:none}details{margin:6px 0 0 44px}summa
 table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--line)}th{color:var(--mute);font-weight:600;font-size:14px}.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 .filters{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:12px 0}
 .pic{display:inline-block;background:#fff;border-radius:12px;padding:6px;margin:8px 0}.pic img{display:block;max-width:100%;height:auto;max-height:190px}
-.modal{position:absolute;left:0;right:0;top:0;min-height:100%;background:rgba(10,14,30,.5);display:none;place-items:start center;z-index:60;padding:16px}.modal.on{display:grid}
+.modal{position:fixed;inset:0;overflow-y:auto;background:rgba(10,14,30,.5);display:none;place-items:center;z-index:60;padding:16px}.modal.on{display:grid}
 .modal .box{background:var(--bg);color:var(--ink);border-radius:20px;padding:22px;max-width:440px;width:100%;animation:pop .25s ease}
 .toast{position:sticky;bottom:22px;width:fit-content;margin:0 auto 22px;background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;display:none;z-index:70;max-width:90vw}
 
@@ -157,7 +157,7 @@ table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;p
 .kgrid button.done{background:#ffcf3a}
 .krev{background:#fff;border-radius:22px;padding:14px 16px;margin:10px 0;font-family:"Be Vietnam Pro",sans-serif;font-size:17px}
 .krev .rh{display:flex;gap:10px;align-items:flex-start}
-#confetti{position:absolute;left:0;top:0;pointer-events:none;z-index:50}
+#confetti{position:fixed;left:0;top:0;pointer-events:none;z-index:50}
 .cheer{animation:cheer .6s ease}.bob{animation:bob 2.6s ease-in-out infinite}
 .blink{animation:blink 4.2s infinite;transform-origin:center 40%}
 @keyframes slide{from{opacity:0;transform:translateX(40px) rotate(1deg)}to{opacity:1;transform:none}}
@@ -205,7 +205,7 @@ table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;p
 .rwr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;text-align:center}.rwr span{display:block;font:500 13px "Be Vietnam Pro",sans-serif;color:#4a5680}.rwr b{font-size:24px;display:inline-flex;gap:4px;align-items:center}.rwr b i{font-style:normal}.rwr svg{width:22px;height:22px}
 .bon{font:600 14px "Be Vietnam Pro",sans-serif;color:#c4381f;text-align:center;margin:6px 0}
 .khint summary{cursor:pointer;color:#2c4bd8;font-weight:700}
-#kpop{position:absolute;left:0;right:0;top:0;min-height:100%;z-index:55;display:none;place-items:start center;background:rgba(28,37,80,.45);padding:16px}#kpop.on{display:grid}
+#kpop{position:fixed;inset:0;overflow-y:auto;z-index:55;display:none;place-items:center;background:rgba(28,37,80,.45);padding:16px}#kpop.on{display:grid}
 #kpop .splash{animation:pop .4s ease;max-width:420px}
 .kbtn[disabled]{background:#e4e9f5;color:#8a93b2;box-shadow:none;cursor:not-allowed}.kbtn svg{width:22px;height:22px;flex:none}.kbtn{display:inline-flex;gap:6px;align-items:center;justify-content:center}
 @media(max-width:860px){.khome{grid-template-columns:minmax(0,1fr)}}
@@ -383,10 +383,10 @@ function starsFor(sc){return sc>=9?3:sc>=7?2:sc>=5?1:0}
 /* ---------- tiện ích ---------- */
 function top0(){try{window.scrollTo(0,0)}catch{}}
 function toast(t){const e=$('#toast');e.textContent=t;e.style.display='block';clearTimeout(toast.t);toast.t=setTimeout(()=>e.style.display='none',3200)}
-function ask(title,body,cb,yes='Đồng ý'){$('#mTitle').textContent=title;$('#mBody').innerHTML=body;$('#mYes').textContent=yes;modalCb=cb;$('#modal').style.paddingTop=(scrollY+40)+'px';$('#modal').classList.add('on');setTimeout(()=>($('#mBody input')||$('#mYes')).focus(),30)}
+function ask(title,body,cb,yes='Đồng ý'){$('#mTitle').textContent=title;$('#mBody').innerHTML=body;$('#mYes').textContent=yes;modalCb=cb;$('#modal').classList.add('on');setTimeout(()=>($('#mBody input')||$('#mYes')).focus(),30)}
 $('#mNo').onclick=()=>{$('#modal').classList.remove('on');modalCb=null};
 $('#mYes').onclick=()=>{const cb=modalCb;$('#modal').classList.remove('on');modalCb=null;cb&&cb()};
-let confStop=false;function confetti(){if(RM)return;confStop=false;const c=$('#confetti');c.hidden=false;const dh=document.documentElement.scrollHeight;c.style.top=scrollY+'px';const W=c.width=innerWidth,H=c.height=Math.max(1,Math.min(innerHeight,screen.height||800,dh-scrollY)),x=c.getContext('2d');const cols=['#ff6f4f','#3d7bfd','#22a865','#ffcf3a','#8a5cf6','#e2477a'];
+let confStop=false;function confetti(){if(RM)return;confStop=false;const c=$('#confetti');c.hidden=false;const W=c.width=innerWidth,H=c.height=innerHeight,x=c.getContext('2d');const cols=['#ff6f4f','#3d7bfd','#22a865','#ffcf3a','#8a5cf6','#e2477a'];
  const P=Array.from({length:160},()=>({x:W/2+(Math.random()-.5)*W*.3,y:H*.35,vx:(Math.random()-.5)*13,vy:-Math.random()*13-4,r:Math.random()*6+4,c:cols[Math.random()*6|0],a:Math.random()*6,s:(Math.random()-.5)*.3}));let t=0;
  (function f(){x.clearRect(0,0,W,H);for(const p of P){p.vy+=.32;p.vx*=.99;p.x+=p.vx;p.y+=p.vy;p.a+=p.s;x.save();x.translate(p.x,p.y);x.rotate(p.a);x.fillStyle=p.c;x.fillRect(-p.r,-p.r/2,p.r*2,p.r)}x.restore();if(++t<170&&!confStop)requestAnimationFrame(f);else{x.clearRect(0,0,W,H);c.hidden=true}})()}
 
@@ -471,7 +471,7 @@ function closeKid(){clearInterval(S.tick);confStop=true;S.view='';const toRes=S.
 function left(){if(!S.cur||!S.cur.started)return 0;return Math.max(0,S.cur.limit-Math.floor((Date.now()-S.cur.started)/1000))}
 function kidExitBtn(){return `<button class="kbtn small" id="kExit">Bố mẹ</button>`}
 function bindExit(){const b=$('#kExit');if(b)b.onclick=()=>ask('Về chế độ bố mẹ?',S.cur&&!S.cur.done&&S.cur.started?'<p>Bài đang làm được giữ lại, bé có thể làm tiếp sau. Đồng hồ vẫn tiếp tục chạy.</p>':'',closeKid,'Về chế độ bố mẹ')}
-function kpop(html,btn='Tuyệt!'){return new Promise(res=>{const el=$('#kpop');el.innerHTML=`<div class="splash">${html}<button class="kbtn go" id="kpopOk" style="margin-top:12px">${btn}</button></div>`;el.style.paddingTop=(scrollY+40)+'px';el.classList.add('on');const b=$('#kpopOk');b.onclick=()=>{el.classList.remove('on');res()};b.focus()})}
+function kpop(html,btn='Tuyệt!'){return new Promise(res=>{const el=$('#kpop');el.innerHTML=`<div class="splash">${html}<button class="kbtn go" id="kpopOk" style="margin-top:12px">${btn}</button></div>`;el.classList.add('on');const b=$('#kpopOk');b.onclick=()=>{el.classList.remove('on');res()};b.focus()})}
 function renderKid(){clearInterval(S.tick);top0();const v=$('#kview');
  if(!prof()){closeKid();return}
  if(['intro','q','check'].includes(S.kstate)&&!(S.cur&&!S.cur.done))S.kstate='home';
